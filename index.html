@@ -69,6 +69,13 @@ header{
   font-weight:900;
   letter-spacing:2px;
 }
+.owner-line{
+  font-size:17px;
+  font-weight:900;
+  letter-spacing:1px;
+  color:var(--apricot);
+  margin:8px 0 0;
+}
 .actions,.languages,.filters{
   display:flex;
   flex-wrap:wrap;
@@ -378,6 +385,7 @@ footer{
   <img src="pro-max-fm.jpg" class="main-logo" alt="Logo officiel PRO-MAX FM">
   <div class="brand">PRO-MAX FM</div>
   <div class="slogan">LA FORCE DU SON</div>
+  <p class="owner-line">MAX LOUIS ALIAS LE BARON — LE SEUL, L'UNIQUE, LE VRAI</p>
   <p data-i18n="tagline">La radio de tous, partout et toujours.</p>
   <div class="languages">
     <button id="lang-fr">FR</button>
@@ -719,7 +727,7 @@ footer{
     </p>
     <!-- VIDÉO PRÉSENTATEUR : LECTURE UNIQUEMENT APRÈS CLIC, PAS DE MUSIQUE AUTOMATIQUE -->
     <div class="service-video-panel">
-      <div class="service-video-label">MAX LOUIS ALIAS LE BARON</div>
+      <div class="service-video-label">MAX LOUIS ALIAS LE BARON — LE SEUL, L'UNIQUE, LE VRAI</div>
       <video id="serviceVideo" controls playsinline preload="metadata"
              poster="pro-max-fm.jpg"
              aria-label="Présentation vidéo du service client PRO-MAX FM">
@@ -749,7 +757,7 @@ footer{
       <a class="btn" href="https://bss1815promaxdmp.com/#customer-service" target="_blank"
          rel="noopener noreferrer" data-i18n="fullSupport">CUSTOMER SERVICE AI — BSS1815 DMP</a>
       <a class="btn" href="https://wa.me/50943437488" target="_blank"
-         rel="noopener noreferrer" data-i18n="humanAgent">CONTACTER UN RESPONSABLE SUR 【entity-WHATSAPP¦canonical_name=WHATSAPP】</a>
+         rel="noopener noreferrer" data-i18n="humanAgent">CONTACTER UN RESPONSABLE SUR WHATSAPP</a>
     </div>
   </section>
   <div class="actions">
@@ -766,6 +774,7 @@ footer{
 <footer>
   <h2>PRO-MAX FM</h2>
   <p>LA FORCE DU SON</p>
+  <p>MAX LOUIS ALIAS LE BARON — LE SEUL, L'UNIQUE, LE VRAI</p>
   <p data-i18n="tagline">
     La radio de tous, partout et toujours.
   </p>
@@ -1155,14 +1164,14 @@ const NEWS=[
  "media-logos/info-media-mrjean.png"],
 
 ["【entity-CNN¦canonical_name=CNN】","world","https://www.cnn.com"],
-["【entity-BBC¦canonical_name=BBC】 News","world","https://www.bbc.com/news"],
+["【entity-BBC News¦canonical_name=BBC News】","world","https://www.bbc.com/news"],
 ["【entity-France 24¦canonical_name=France 24】","world","https://www.france24.com"],
 ["【entity-RFI¦canonical_name=RFI】","world","https://www.rfi.fr"],
 ["【entity-Reuters¦canonical_name=Reuters】","world","https://www.reuters.com"],
 ["【entity-Associated Press¦canonical_name=Associated Press】","world","https://apnews.com"],
 ["【entity-Axios¦canonical_name=Axios】","world","https://www.axios.com"],
 
-["【entity-Miami Herald¦canonical_name=Miami Herald】","diaspora","https://www.miamiherald.com"],
+["Miami Herald","diaspora","https://www.miamiherald.com"],
 ["The Haitian Times","diaspora","https://haitiantimes.com"],
 ["PAP Times","diaspora",null,"media-logos/pap-times.png"],
 
@@ -1895,16 +1904,16 @@ $("nextMonth").onclick=()=>{
 
 /* 09 — SOCIAL NETWORKS */
 const SOCIAL=[
-["【entity-Facebook¦canonical_name=Facebook】","f","#1877f2",
+["Facebook","f","#1877f2",
  "https://www.facebook.com/share/1By3KvYRrM/"],
 
-["【entity-WhatsApp¦canonical_name=WHATSAPP】","◉","#25d366",
+["WhatsApp","◉","#25d366",
  "https://wa.me/50943437488"],
 
 ["TikTok","♪","#fe2c55",
  "https://www.tiktok.com/@maximax1960"],
 
-["【entity-Instagram¦canonical_name=Instagram】","◎","#e4405f",
+["Instagram","◎","#e4405f",
  "https://www.instagram.com/lebaron072/"],
 
 ["Telegram","➤","#229ed9",
@@ -1928,10 +1937,10 @@ const SOCIAL=[
 
 function renderSocial(){
   const brands={
-    【entity-Facebook¦canonical_name=Facebook】:"fa-【entity-facebook¦canonical_name=Facebook】-f",【entity-WhatsApp¦canonical_name=WHATSAPP】:"fa-【entity-whatsapp¦canonical_name=WHATSAPP】",
-    TikTok:"fa-tiktok",【entity-Instagram¦canonical_name=Instagram】:"fa-【entity-instagram¦canonical_name=Instagram】",
+    Facebook:"fa-facebook-f",WhatsApp:"fa-whatsapp",
+    TikTok:"fa-tiktok",Instagram:"fa-instagram",
     Telegram:"fa-telegram",YouTube:"fa-youtube",
-    【entity-Spotify¦canonical_name=SPOTIFY】:"fa-【entity-spotify¦canonical_name=SPOTIFY】",X:"fa-x-twitter",
+    Spotify:"fa-spotify",X:"fa-x-twitter",
     LinkedIn:"fa-linkedin-in"
   };
   for(const id of ["socialGrid","heroSocialGrid"]){
@@ -1983,14 +1992,14 @@ serviceVideo.addEventListener("loadedmetadata",()=>{
 function supportAnswer(question){
   const q=normalize(question);
   const d={
-    fr:{live:"La radio LIVE est dans le Module 01. Cliquez sur ÉCOUTER EN DIRECT pour utiliser le player sur cette page.",shows:"Les émissions et la grille sont dans SHOWS CENTER. Chaque fiche mène au player LIVE.",news:"Les nouvelles, LÉOGÂNE INFO et les sources de presse se trouvent dans NEWS CENTER.",contact:"Contactez PRO-MAX FM en Floride au (407) 640-5166, en Indiana au (317) 538-1150, ou par 【entity-WhatsApp¦canonical_name=WHATSAPP】 au +509 4343 7488.",music:"La rubrique MUSIC présente les genres musicaux. Le player LIVE est en haut de la page.",other:"Je peux vous orienter vers LIVE, NEWS, SHOWS, MUSIC, LÉOGÂNE INFO et CONTACT. Pour une demande personnelle, utilisez 【entity-WhatsApp¦canonical_name=WHATSAPP】."},
-    en:{live:"The LIVE station is in Module 01. Select LISTEN LIVE to use the player on this page.",shows:"Program listings are in SHOWS CENTER. Each show links to the LIVE player.",news:"News, LÉOGÂNE INFO and media sources are in NEWS CENTER.",contact:"Contact PRO-MAX FM in Florida at (407) 640-5166, Indiana at (317) 538-1150, or 【entity-WhatsApp¦canonical_name=WHATSAPP】 +509 4343 7488.",music:"The MUSIC section lists music genres. The LIVE player is at the top of the page.",other:"I can direct you to LIVE, NEWS, SHOWS, MUSIC, LÉOGÂNE INFO and CONTACT. For personal help, use 【entity-WhatsApp¦canonical_name=WHATSAPP】."},
-    ht:{live:"Radyo LIVE la nan Modil 01. Klike KOUTE AN DIRÈK pou sèvi ak player ki sou paj sa a.",shows:"Emisyon ak orè yo nan SHOWS CENTER. Chak emisyon mennen nan player LIVE la.",news:"Nouvèl, LÉOGÂNE INFO ak sous medya yo nan NEWS CENTER.",contact:"Kontakte PRO-MAX FM nan Florid (407) 640-5166, Indiana (317) 538-1150, oswa 【entity-WhatsApp¦canonical_name=WHATSAPP】 +509 4343 7488.",music:"Nan MUSIC ou jwenn kategori mizik yo. Player LIVE la anwo paj la.",other:"Mwen ka gide w nan LIVE, NEWS, SHOWS, MUSIC, LÉOGÂNE INFO ak CONTACT. Pou èd pèsonèl, itilize WhatsApp."}
+    fr:{live:"La radio LIVE est dans le Module 01. Cliquez sur ÉCOUTER EN DIRECT pour utiliser le player sur cette page.",shows:"Les émissions et la grille sont dans SHOWS CENTER. Chaque fiche mène au player LIVE.",news:"Les nouvelles, LÉOGÂNE INFO et les sources de presse se trouvent dans NEWS CENTER.",contact:"Contactez PRO-MAX FM en Floride au (407) 640-5166, en Indiana au (317) 538-1150, ou par WhatsApp au +509 4343 7488.",music:"La rubrique MUSIC présente les genres musicaux. Le player LIVE est en haut de la page.",other:"Je peux vous orienter vers LIVE, NEWS, SHOWS, MUSIC, LÉOGÂNE INFO et CONTACT. Pour une demande personnelle, utilisez WhatsApp."},
+    en:{live:"The LIVE station is in Module 01. Select LISTEN LIVE to use the player on this page.",shows:"Program listings are in SHOWS CENTER. Each show links to the LIVE player.",news:"News, LÉOGÂNE INFO and media sources are in NEWS CENTER.",contact:"Contact PRO-MAX FM in Florida at (407) 640-5166, Indiana at (317) 538-1150, or WhatsApp +509 4343 7488.",music:"The MUSIC section lists music genres. The LIVE player is at the top of the page.",other:"I can direct you to LIVE, NEWS, SHOWS, MUSIC, LÉOGÂNE INFO and CONTACT. For personal help, use WhatsApp."},
+    ht:{live:"Radyo LIVE la nan Modil 01. Klike KOUTE AN DIRÈK pou sèvi ak player ki sou paj sa a.",shows:"Emisyon ak orè yo nan SHOWS CENTER. Chak emisyon mennen nan player LIVE la.",news:"Nouvèl, LÉOGÂNE INFO ak sous medya yo nan NEWS CENTER.",contact:"Kontakte PRO-MAX FM nan Florid (407) 640-5166, Indiana (317) 538-1150, oswa WhatsApp +509 4343 7488.",music:"Nan MUSIC ou jwenn kategori mizik yo. Player LIVE la anwo paj la.",other:"Mwen ka gide w nan LIVE, NEWS, SHOWS, MUSIC, LÉOGÂNE INFO ak CONTACT. Pou èd pèsonèl, itilize WhatsApp."}
   }[lang];
   if(/live|radio|radyo|en direct|an dirèk|stream|play|écouter|koute/.test(q))return d.live;
   if(/show|émission|emisyon|program|pwogram|gospel|evanj/.test(q))return d.shows;
   if(/news|nouv|info|léog|leog|journal|media/.test(q))return d.news;
-  if(/music|mizik|kompa|artist|atis|spotify/.test(q))return d.music;
+  if(/music|mizik|kompa|artist|atis|【entity-spotify¦canonical_name=SPOTIFY】/.test(q))return d.music;
   if(/contact|whats|phone|tel|telef|adress|agent/.test(q))return d.contact;
   return d.other;
 }
