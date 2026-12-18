@@ -406,6 +406,7 @@ footer{
   <a href="#events">EVENTS</a>
   <a href="#contact">CONTACT</a>
   <a href="#customer-service" data-i18n="supportNav">CUSTOMER SERVICE AI</a>
+<a data-dmp-link href="https://bss1815pro-maxdmp.com/ai-center?project=pro-max-fm&amp;lang=fr" target="_blank" rel="noopener noreferrer" style="color:#ffac57;background:#130900;border:1px solid #ff7900;padding:8px;border-radius:8px">AI CENTER ↗</a>
 </nav>
 
 <div class="hero">
@@ -742,16 +743,14 @@ footer{
       <button type="button" data-question="LÉOGÂNE INFO">LÉOGÂNE INFO</button>
       <button type="button" data-question="CONTACT">CONTACT</button>
     </div>
-    <form id="supportForm" class="support-form">
-      <input id="supportQuestion" type="text" maxlength="300"
-             autocomplete="off" required data-placeholder="supportPlaceholder"
-             placeholder="Écrivez votre question..." aria-label="Question pour le service client">
-      <button type="submit" data-i18n="send">ENVOYER</button>
-    </form>
+    <div data-dmp-panel style="width:100%;min-width:0;grid-column:1/-1;margin:18px auto;max-width:780px;text-align:center;box-sizing:border-box">
+<a data-dmp-link href="https://bss1815pro-maxdmp.com/ai-center?project=pro-max-fm&amp;lang=fr" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#130900;color:#ffac57;border:1px solid #ff7900;border-radius:10px;padding:12px;font:bold 16px Arial;text-decoration:none">AI CENTER • PROF AVATAR ↗</a>
+<iframe title="BSS1815 AI — pro-max-fm" loading="lazy" referrerpolicy="no-referrer" src="https://bss1815pro-maxdmp.com/ai-center?project=pro-max-fm&amp;lang=fr&amp;embed=1" style="display:block;width:100%;height:530px;max-width:100%;margin:12px auto 0;border:1px solid #ff7900;border-radius:15px;box-sizing:border-box;background:#000"></iframe>
+</div>
     <div id="supportReply" class="support-reply" role="status" aria-live="polite"
          data-i18n="supportReady">Bienvenue ! Comment pouvons-nous vous orienter ?</div>
     <div class="actions">
-      <a class="btn" href="https://bss1815pro-maxdmp.com/#customer-service" target="_blank"
+      <a class="btn" data-dmp-link href="https://bss1815pro-maxdmp.com/ai-center?project=pro-max-fm&amp;lang=fr" target="_blank"
          rel="noopener noreferrer" data-i18n="fullSupport">CUSTOMER SERVICE AI — BSS1815 DMP</a>
       <a class="btn" href="https://wa.me/50943437488" target="_blank"
          rel="noopener noreferrer" data-i18n="humanAgent">CONTACTER UN RESPONSABLE SUR 【entity-WHATSAPP¦canonical_name=WHATSAPP】</a>
@@ -2000,14 +1999,10 @@ function supportAnswer(question){
   if(/contact|whats|phone|tel|telef|adress|agent/.test(q))return d.contact;
   return d.other;
 }
-$("supportForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const q=$("supportQuestion").value.trim();
-  if(q)$("supportReply").textContent=supportAnswer(q);
-});
+
 document.querySelectorAll("#supportTopics button").forEach(b=>{
   b.addEventListener("click",()=>{
-    $("supportQuestion").value=b.dataset.question;
+
     $("supportReply").textContent=supportAnswer(b.dataset.question);
   });
 });
@@ -2036,6 +2031,22 @@ setInterval(()=>{
   loadPublished();
 },300000);
 
+})();
+</script>
+<script>
+(()=>{
+ const frame=document.querySelector('[data-dmp-panel] iframe');
+ const links=document.querySelectorAll('a[data-dmp-link]');
+ function syncLanguage(){
+   const lang=document.documentElement.lang.split('-')[0].toLowerCase();
+   if(!['en','ht','fr'].includes(lang))return;
+   for(const el of [...links,frame]){
+     const key=el===frame?'src':'href', url=new URL(el[key]);
+     if(url.searchParams.get('lang')!==lang){url.searchParams.set('lang',lang);el[key]=url.href;}
+   }
+ }
+ syncLanguage();
+ new MutationObserver(syncLanguage).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 </body>
